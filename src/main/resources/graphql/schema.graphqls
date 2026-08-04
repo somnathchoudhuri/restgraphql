@@ -1,0 +1,28 @@
+type Query {
+    "Retrieve every available trip."
+    trips: [Trip!]!
+
+    "Retrieve one trip by name (case-insensitive), or null when it does not exist."
+    tripByName(tripName: String!): Trip
+
+    "Retrieve trips by start city (case-insensitive)."
+    tripsByStartCity(startCity: String!): [Trip!]!
+}
+
+type Trip {
+    tripName: String!
+    startDate: String!
+    endDate: String!
+    startCity: String!
+    endCity: String!
+    modeOfTransport: String!
+    fare: Float!
+    passenger: Passenger!
+}
+
+type Passenger {
+    name: String!
+    age: Int!
+    gender: String!
+}
+
